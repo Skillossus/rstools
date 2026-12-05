@@ -296,14 +296,14 @@ function filter(){
 }
 function msg(text, isErr){ const m = $('msg'); m.textContent = text || ''; m.className = isErr ? 'err' : ''; }
 
-// The default example is example/setups.json published beside index.html (see scripts/publish_example.sh).
+// The default example is docs/setups.json published beside index.html (see scripts/publish_example.sh).
 // The self-contained release embeds it instead; example.js is a last-resort fallback (e.g. file:// pages).
 async function loadExample(){
   let recs = [];
   if (window.ICONS && window.EXAMPLE) recs = normalize(window.EXAMPLE);  // release: embedded, no request
   if (!recs.length && typeof fetch === 'function') {
     try {
-      const r = await fetch('example/setups.json');
+      const r = await fetch('docs/setups.json');
       if (r.ok) recs = normalize(await r.json());
     } catch (_) { /* fall back below */ }
   }

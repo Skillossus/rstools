@@ -74,7 +74,7 @@ Items released after the last refresh show their ID instead of an icon until the
 | Path | What it is |
 | --- | --- |
 | `index.html`, `style.css`, `app.js`, `example.js` | The viewer: no build step, no dependencies. `example.js` is only an offline fallback example |
-| `example/setups.json` | The default example, shown when Load is pressed with nothing pasted |
+| `docs/setups.json` | The default example, shown when Load is pressed with nothing pasted |
 | `scripts/publish_example.sh` | Publishes your own export as that example (needs the `gh` CLI) |
 | `icons/` | `<id>.png` icons, `spellbooks/`, `names.json`, `version.json` (written by the workflow) |
 | `scripts/check_cache.py` | OpenRS2 cache check, render sanity check, version record |
@@ -101,7 +101,7 @@ python3 scripts/build_release.py . icons setups-viewer.html
 
 ## Changing the default example
 
-Press **Load** with nothing pasted and the viewer shows `example/setups.json`, which is served beside `index.html`. To publish your own export as that example:
+Press **Load** with nothing pasted and the viewer shows `docs/setups.json`, which is served beside `index.html`. To publish your own export as that example:
 
 ```
 SETUPS_JSON=~/inventory_setups.json scripts/publish_example.sh

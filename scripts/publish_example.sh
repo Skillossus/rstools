@@ -13,7 +13,7 @@ set -euo pipefail
 SETUPS_JSON="${SETUPS_JSON:-$HOME/inventory_setups.json}"
 REPO="${REPO:-Skillossus/rstools}"
 BRANCH="${BRANCH:-main}"
-DEST="${DEST:-example/setups.json}"
+DEST="${DEST:-docs/example/setups.json}"
 # -----------------------------------------------------------------------------------------------
 
 dry_run=0

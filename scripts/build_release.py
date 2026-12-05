@@ -4,7 +4,7 @@
 
   python3 scripts/build_release.py . icons setups-viewer.html
 
-Arguments: <viewer dir with index.html, style.css, app.js, example.js[, example/setups.json]> <icons dir> <output file>
+Arguments: <viewer dir with index.html, style.css, app.js, example.js[, docs/setups.json]> <icons dir> <output file>
 """
 import base64
 import json
@@ -54,8 +54,8 @@ def js(obj):  # safe inside <script>
 
 
 css, app = (read(os.path.join(viewer, f)) for f in ("style.css", "app.js"))
-# The release embeds the published example (example/setups.json) when there is one; otherwise example.js.
-example_json = os.path.join(viewer, "example", "setups.json")
+# The release embeds the published example (docs/setups.json) when there is one; otherwise example.js.
+example_json = os.path.join(viewer, "docs", "setups.json")
 if os.path.exists(example_json):
     with open(example_json, encoding="utf-8") as f:
         example = f"window.EXAMPLE={js(json.load(f))};\n"
