@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish your Inventory Setups export as the viewer's default example (example/setups.json).
+# Publish your Inventory Setups export as the viewer's default example (docs/setups.json).
 #
 #   SETUPS_JSON=/path/to/inventory_setups.json scripts/publish_example.sh [--dry-run] [--no-notes]
 #
@@ -13,7 +13,7 @@ set -euo pipefail
 SETUPS_JSON="${SETUPS_JSON:-$HOME/inventory_setups.json}"
 REPO="${REPO:-Skillossus/rstools}"
 BRANCH="${BRANCH:-main}"
-DEST="${DEST:-docs/example/setups.json}"
+DEST="${DEST:-docs/setups.json}"
 # -----------------------------------------------------------------------------------------------
 
 dry_run=0
