@@ -4,7 +4,7 @@
 
   python3 scripts/build_release.py . icons setups-viewer.html
 
-Arguments: <viewer dir with index.html, style.css, app.js, example.js> <icons dir> <output file>
+Arguments: <viewer dir with index.html, style.css, app.js, example.js[, example/setups.json]> <icons dir> <output file>
 """
 import base64
 import json
@@ -53,8 +53,15 @@ def js(obj):  # safe inside <script>
     return json.dumps(obj, separators=(",", ":")).replace("</", "<\\/")
 
 
-css, app, example = (read(os.path.join(viewer, f)) for f in ("style.css", "app.js", "example.js"))
-for label, text in (("style.css", css), ("app.js", app), ("example.js", example)):
+css, app = (read(os.path.join(viewer, f)) for f in ("style.css", "app.js"))
+# The release embeds the published example (example/setups.json) when there is one; otherwise example.js.
+example_json = os.path.join(viewer, "example", "setups.json")
+if os.path.exists(example_json):
+    with open(example_json, encoding="utf-8") as f:
+        example = f"window.EXAMPLE={js(json.load(f))};\n"
+else:
+    example = read(os.path.join(viewer, "example.js"))
+for label, text in (("style.css", css), ("app.js", app), ("example", example)):
     assert "</script" not in text.lower() and "</style" not in text.lower(), f"{label} contains a closing tag"
 
 html = read(os.path.join(viewer, "index.html"))

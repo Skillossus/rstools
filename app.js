@@ -296,12 +296,25 @@ function filter(){
 }
 function msg(text, isErr){ const m = $('msg'); m.textContent = text || ''; m.className = isErr ? 'err' : ''; }
 
-function loadTexts(texts){
-  if (texts.every(t => !t.trim())) {
-    if (!window.EXAMPLE) return msg('Nothing to load.', true);
-    show(normalize(window.EXAMPLE).sort(byName));
-    return msg('Showing an example (Vorkath). Paste your own export to replace it.');
+// The default example is example/setups.json published beside index.html (see scripts/publish_example.sh).
+// The self-contained release embeds it instead; example.js is a last-resort fallback (e.g. file:// pages).
+async function loadExample(){
+  let recs = [];
+  if (window.ICONS && window.EXAMPLE) recs = normalize(window.EXAMPLE);  // release: embedded, no request
+  if (!recs.length && typeof fetch === 'function') {
+    try {
+      const r = await fetch('example/setups.json');
+      if (r.ok) recs = normalize(await r.json());
+    } catch (_) { /* fall back below */ }
   }
+  if (!recs.length && window.EXAMPLE) recs = normalize(window.EXAMPLE);  // missing or unusable file
+  if (!recs.length) return msg('No example is available.', true);
+  msg('Showing an example. Paste your own export to replace it.');
+  show(recs.sort(byName));
+}
+
+function loadTexts(texts){
+  if (texts.every(t => !t.trim())) return loadExample();
   const all = [];
   for (const t of texts) {
     if (!t.trim()) continue;
